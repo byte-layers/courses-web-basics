@@ -9,6 +9,8 @@ Le jeu de l'étape 03 n'accorde qu'un essai : il lui manquait une boucle. Au bit
 
 ## 04.1 - Faire redemander le jeu avec `while`
 
+<!-- goal: implement, run -->
+
 On garde les sections 1 et 2 de `devinette.js` (les réglages, le secret). On remplace les sections 3 et 4 par une boucle, qui redemande **tant que** le joueur n'a pas trouvé. Avant d'écrire un `while`, la question à se poser : qu'est-ce qui rendra la condition fausse ? Ici, une variable `trouve`, qui passe à `true` quand le joueur trouve.
 
 Remplacez tout ce qui suit le commentaire `// 3.` par ce squelette, puis complétez les trois commentaires `// À vous` :
@@ -101,6 +103,8 @@ EOF
 ```
 
 ````solution
+`devinette.js` :
+
 ```javascript
 // 3. Jouer jusqu'à trouver
 const essais = [];
@@ -136,6 +140,8 @@ if (!trouve) {
 
 ## 04.2 - Afficher la liste des essais avec `for…of`
 
+<!-- goal: implement -->
+
 Le tableau `essais` contient chaque proposition, dans l'ordre. À la fin de `devinette.js`, après le bilan, parcourez-le avec `for…of` et affichez une ligne par essai dans la console, de la forme `Essai : 4`.
 
 Rejouez une partie en trois essais : la console affiche, sous la ligne de triche, trois lignes `Essai :`, une par proposition. Une instruction écrite, trois exécutions : c'est le travail d'une boucle.
@@ -163,6 +169,8 @@ EOF
 ```
 
 ````solution
+`devinette.js` :
+
 ```javascript
 for (const essai of essais) {
   console.log("Essai :", essai);

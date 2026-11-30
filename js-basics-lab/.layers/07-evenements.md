@@ -35,6 +35,8 @@ Créez aussi `lampe.js`, vide pour l'instant.
 
 ## 07.2 - Allumer et éteindre au clic
 
+<!-- goal: implement, debug -->
+
 À vous : écrivez `lampe.js` pour que la page respecte ces critères.
 
 - Chaque clic sur le bouton **bascule** la classe `allumee` de la lampe : jaune, puis grise, puis jaune…
@@ -67,6 +69,8 @@ echo "La lampe écoute le clic et bascule sa classe."
 ```
 
 ````solution
+`lampe.js` :
+
 ```javascript
 const lampe = document.querySelector("#lampe");
 const etat = document.querySelector("#etat");
@@ -131,6 +135,8 @@ Créez ensuite `contact.js`, vide pour l'instant.
 
 ## 07.4 - Valider sans recharger la page
 
+<!-- goal: implement, observe -->
+
 À vous : écrivez `contact.js` pour que le formulaire respecte ces critères.
 
 - L'écouteur se pose sur le **`<form>`**, pour l'événement **`submit`** : il couvre le clic sur le bouton et la touche Entrée dans un champ.
@@ -166,6 +172,8 @@ echo "Le formulaire est validé en JavaScript, sans rechargement."
 ```
 
 ````solution
+`contact.js` :
+
 ```javascript
 const formulaire = document.querySelector("#contact");
 const champNom = document.querySelector("#nom");
