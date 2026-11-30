@@ -36,7 +36,7 @@ Chaque tâche donne des critères, et un bouton vérifie vos fichiers pour chacu
 ## Avant de commencer
 
 - **Ce qu'il faut savoir** : ce qu'enseignent les bits du cours, de [La console du navigateur](https://byte-layers.com/fr/bits/js-console) à [Données JSON et fetch](https://byte-layers.com/fr/bits/json-fetch), et le lab [Les bases de JavaScript, sur votre machine](https://byte-layers.com/fr/labs/js-basics-lab).
-- **Ce qu'il faut avoir** : VS Code, un navigateur, Node.js (la vérification s'en sert pour lire vos fichiers), et un serveur local pour ouvrir la page : l'extension Live Preview de VS Code ou `python3 -m http.server`, comme à l'étape 08 du lab. Ouverte en `file://`, la page ne pourra pas charger ses projets.
+- **Ce qu'il faut avoir** : VS Code, un navigateur, Node.js (la vérification s'en sert pour lire vos fichiers), et un serveur local pour ouvrir la page : l'extension Live Preview de VS Code ou `python3 -m http.server`, comme à l'étape 09 du lab. Ouverte en `file://`, la page ne pourra pas charger ses projets.
 - **Vos fichiers** : tout vit dans `~/byte-layers/web/portfolio`, le dossier des versions 1 et 2, avec son `index.html` et son `style.css`. Vous y ajoutez `script.js` et `projets.json`.
 - **Si vous n'avez pas fait la version 2** : il vous faut au moins une page `index.html` avec une section de projets et un formulaire de contact, dont les champs ont chacun un `<label>` relié par `for` et `id` : un champ pour le nom, un pour l'adresse e-mail, un pour le message. Le challenge [Mon portfolio, version 2](https://byte-layers.com/fr/challenges/portfolio-v2-challenge) les construit.
 
@@ -110,7 +110,7 @@ Le texte JSON, ses guillemets doubles obligatoires et la virgule de trop qui le 
 ```
 
 ```hint
-Une carte se construit élément par élément, comme le registre de l'étape 08 du lab : un `article`, un `h3` pour le titre, un `p` pour la description, chacun rempli par `textContent` et inséré avec `append`. Le bit [Le DOM : la page vue par JavaScript](https://byte-layers.com/fr/bits/dom) explique pourquoi `createElement` doit être appelé dans la boucle.
+Une carte se construit élément par élément, comme le registre de l'étape 09 du lab : un `article`, un `h3` pour le titre, un `p` pour la description, chacun rempli par `textContent` et inséré avec `append`. Le bit [Le DOM : la page vue par JavaScript](https://byte-layers.com/fr/bits/dom) explique pourquoi `createElement` doit être appelé dans la boucle.
 ```
 
 ```hint

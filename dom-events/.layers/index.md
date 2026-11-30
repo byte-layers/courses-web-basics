@@ -1,6 +1,6 @@
 ---
 title: "Les événements : réagir aux actions du visiteur"
-description: "Une page ne change rien toute seule : elle attend qu'on clique, qu'on tape, qu'on envoie. addEventListener, la fonction qu'on confie sans l'appeler, des onglets, la lecture d'un champ avec value et trim, et le formulaire qui ne recharge pas avec preventDefault."
+description: "Une page ne change rien toute seule : elle attend qu'on clique, qu'on tape, qu'on envoie. addEventListener, la fonction qu'on confie sans l'appeler, des onglets, un seul écouteur pour toute une liste (la délégation), la lecture d'un champ avec value et trim, et le formulaire qui ne recharge pas avec preventDefault."
 tags:
   - bit
   - javascript
@@ -9,11 +9,20 @@ tags:
 difficulty: beginner
 duration: 25
 requires: "0.9.0"
+contract:
+  goal: "Comprendre qu'un seul écouteur posé sur un parent peut réagir aux clics de tous ses enfants, même ajoutés plus tard."
+  level: beginner
+  profile: [learner]
+  knows: ["le DOM : querySelector, textContent, classList (bit « Le DOM : la page vue par JavaScript »)", "les fonctions et les fonctions sans nom (bit « Fonctions et objets »)", "createElement et append pour ajouter un élément à la page"]
+  subject: ["événement", "écouteur, addEventListener", "f contre f()", "attribut data-", "value et trim", "submit et preventDefault", "délégation d'événement : le clic qui remonte, evenement.target, closest"]
+  delivery: platform
+  validated_by: boris
+  validated_on: 2026-11-30
 ---
 
-Une page ne change rien toute seule : elle **attend** que le visiteur fasse quelque chose, cliquer, taper, envoyer un formulaire. Vous saurez écouter un événement avec `addEventListener`, confier une fonction au navigateur sans l'appeler vous-même (le piège de `f()` à la place de `f`), construire des onglets, lire et valider un champ avec `value` et `trim`, et empêcher un formulaire de recharger la page avec `preventDefault`.
+Une page ne change rien toute seule : elle **attend** que le visiteur fasse quelque chose, cliquer, taper, envoyer un formulaire. Vous saurez écouter un événement avec `addEventListener`, confier une fonction au navigateur sans l'appeler vous-même (le piège de `f()` à la place de `f`), construire des onglets, servir toute une liste avec **un seul écouteur** posé sur elle, lire et valider un champ avec `value` et `trim`, et empêcher un formulaire de recharger la page avec `preventDefault`.
 
-**Prérequis** : [Le DOM : la page vue par JavaScript](https://byte-layers.com/fr/bits/dom), pour `querySelector`, `textContent` et `classList`.
+**Prérequis** : [Le DOM : la page vue par JavaScript](https://byte-layers.com/fr/bits/dom), pour `querySelector`, `textContent`, `classList`, et `createElement` avec `append` pour ajouter un élément à la page.
 
 # Les événements : réagir aux actions du visiteur
 
@@ -273,7 +282,103 @@ verify:
 solution: assets/onglets.solution
 ```
 
+## Un écouteur pour plusieurs éléments : la délégation
+
+Pour les onglets, une boucle posait un écouteur sur chaque bouton, au chargement. Cela suffit tant que les boutons ne changent pas. Mais un écouteur posé au chargement ne sert que les boutons qui existent **à ce moment-là** : un article ajouté ensuite à une liste, avec `createElement` et `append`, n'en a pas.
+
+Or un clic ne s'arrête pas à l'élément cliqué : il **remonte** de parent en parent, jusqu'au document. On pose donc **un seul écouteur sur le parent**, qui existe dès le départ. Dans la fonction, **`evenement.target`** est l'élément cliqué, et **`closest("li")`** remonte de lui jusqu'à l'article qui le contient. C'est la **délégation** d'événement :
+
+```javascript
+liste.addEventListener("click", function (evenement) {
+  if (evenement.target.classList.contains("retirer")) {
+    evenement.target.closest("li").remove();
+  }
+});
+```
+
+Suivez un clic sur le bouton d'un article ajouté après le chargement :
+
+```scene
+lesson: assets/events-plan.scene.json
+step: delegation
+```
+
+Le test sur la classe compte : la liste reçoit **tous** les clics faits à l'intérieur, sur un article comme sur un bouton, et ne doit réagir qu'aux boutons. `closest` part de l'élément lui-même, puis monte de parent en parent ; s'il ne trouve rien, il rend `null`.
+
+> ⚖️ **Remarque.** Ici, le bouton ne contient que du texte : le clic part toujours du bouton lui-même. Si le bouton contenait une icône, `evenement.target` serait l'icône, et le test de classe échouerait. La forme robuste remonte d'abord jusqu'au bouton : `const bouton = evenement.target.closest(".retirer");`, puis `if (bouton) { bouton.closest("li").remove(); }`.
+
+## À toi : un seul écouteur pour toute la liste
+
+Le bouton « Ajouter » crée une tâche, avec son bouton « Fait ». Écris **un seul** écouteur, sur la liste `#taches`, qui pose la classe `faite` sur la tâche dont on a cliqué le bouton « Fait » : elle se barre. Il doit servir aussi la tâche ajoutée après le chargement.
+
+```playground
+runtime: web
+title: Un seul écouteur pour toute la liste
+files:
+  index.html: |
+    <!DOCTYPE html>
+    <html lang="fr">
+    <head>
+      <meta charset="utf-8">
+      <title>Tâches</title>
+      <link rel="stylesheet" href="style.css">
+      <script src="script.js" defer></script>
+    </head>
+    <body>
+      <ul id="taches">
+        <li>Arroser les plantes <button class="fini">Fait</button></li>
+        <li>Rendre les livres <button class="fini">Fait</button></li>
+      </ul>
+      <button id="ajouter">Ajouter une tâche</button>
+    </body>
+    </html>
+  style.css: |
+    li { margin: 6px 0; }
+    .faite { text-decoration: line-through; color: rgb(100, 116, 139); }
+  script.js: |
+    const liste = document.querySelector("#taches");
+    const ajouter = document.querySelector("#ajouter");
+
+    ajouter.addEventListener("click", function () {
+      const li = document.createElement("li");
+      li.textContent = "Sortir le chat ";
+      const bouton = document.createElement("button");
+      bouton.textContent = "Fait";
+      bouton.classList.add("fini");
+      li.append(bouton);
+      liste.append(li);
+    });
+
+    // À toi : un seul écouteur, sur la liste, qui pose la classe "faite"
+    // sur la tâche dont on a cliqué le bouton « Fait »
+open: [script.js, index.html, style.css]
+lock: [index.html, style.css]
+show: [editor, preview, console]
+check: ask
+verify:
+  - label: un clic sur « Fait » barre la première tâche
+    click: "#taches li:first-child .fini"
+    selector: "#taches li:first-child.faite"
+    count: 1
+    hint: "Pose l'écouteur sur la liste : `liste.addEventListener(\"click\", function (evenement) { … })`, puis remonte du bouton à sa tâche avec `evenement.target.closest(\"li\")`."
+  - label: la tâche ajoutée après le chargement se barre aussi
+    click: ["#ajouter", "#taches li:last-child .fini"]
+    selector: "#taches li:last-child.faite"
+    count: 1
+    hint: "Si seule la tâche ajoutée ne réagit pas, l'écouteur est sur les boutons : place-le sur la liste, qui existe dès le départ."
+  - label: un clic à côté du bouton, sur la ligne, ne barre rien
+    click: "#taches li:nth-child(2)"
+    selector: "#taches li:nth-child(2).faite"
+    exists: false
+    hint: "La liste reçoit tous les clics : ne réagis que si `evenement.target.classList.contains(\"fini\")`."
+  - label: aucune erreur JavaScript
+    errors: none
+solution: assets/delegation.solution
+```
+
 ## Lire un champ : `value` et `trim`
+
+Jusqu'ici, il suffisait de savoir **où** le visiteur avait cliqué. Un formulaire demande davantage : lire **ce qu'il a tapé**.
 
 Ce que le visiteur a tapé dans un champ se lit dans sa propriété **`value`**, toujours sous forme de texte. Avant de le valider, on retire les espaces du début et de la fin avec **`trim()`** (*rogner*). Suivez un champ rempli d'espaces :
 
@@ -364,9 +469,9 @@ step: submit
 
 Sans `preventDefault`, votre code s'exécute bien, puis le rechargement efface tout : la page clignote, la console se vide, et rien ne semble s'être passé. L'aperçu des exercices n'envoie pas de formulaire : le rechargement se constate dans un vrai navigateur, sur votre machine.
 
-> 📖 [Introduction aux événements (MDN)](https://developer.mozilla.org/fr/docs/Learn_web_development/Core/Scripting/Events) · [addEventListener (MDN)](https://developer.mozilla.org/fr/docs/Web/API/EventTarget/addEventListener) · [preventDefault (MDN)](https://developer.mozilla.org/fr/docs/Web/API/Event/preventDefault) · [String.prototype.trim (MDN)](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/trim)
+> 📖 [Introduction aux événements (MDN)](https://developer.mozilla.org/fr/docs/Learn_web_development/Core/Scripting/Events) · [addEventListener (MDN)](https://developer.mozilla.org/fr/docs/Web/API/EventTarget/addEventListener) · [preventDefault (MDN)](https://developer.mozilla.org/fr/docs/Web/API/Event/preventDefault) · [String.prototype.trim (MDN)](https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference/Global_Objects/String/trim) · [Event.target (MDN)](https://developer.mozilla.org/fr/docs/Web/API/Event/target) · [Element.closest (MDN)](https://developer.mozilla.org/fr/docs/Web/API/Element/closest)
 
-## Trois questions pour vérifier ce que vous avez retenu
+## Quatre questions pour vérifier ce que vous avez retenu
 
 ```quiz
 title: "Les événements"
@@ -381,6 +486,13 @@ questions:
       - "Une erreur rouge signale les parenthèses"
     correct: 2
     explanation: "Les parenthèses appellent la fonction tout de suite. addEventListener reçoit ce qu'elle rend, undefined. Il faut confier la fonction elle-même : basculer, sans parenthèses."
+  - prompt: "Pourquoi un écouteur posé sur la liste sert-il aussi un bouton ajouté après le chargement ?"
+    answers:
+      - "Parce que le navigateur pose un écouteur sur chaque nouvel élément"
+      - "Parce que le clic remonte du bouton jusqu'à la liste, qui existait déjà et l'écoute"
+      - "Parce que closest crée l'écouteur qui manque"
+    correct: 2
+    explanation: "Un clic remonte de parent en parent. La liste, présente dès le départ, le reçoit quel que soit le bouton cliqué ; evenement.target dit lequel."
   - prompt: "Un champ contient trois espaces. Que vaut `champ.value.trim() === \"\"` ?"
     answers:
       - "true : trim retire les espaces, il reste un texte vide"
@@ -402,6 +514,7 @@ questions:
 - Une action du visiteur produit un **événement** ; **`addEventListener("click", f)`** confie la fonction `f` au navigateur, qui l'appelle à chaque événement.
 - **`f`** désigne la fonction, **`f()`** l'appelle tout de suite : avec les parenthèses, l'écouteur part au chargement, et le clic ne fait plus rien, sans erreur.
 - Des **onglets** : un écouteur par bouton, un attribut **`data-`** lu par `getAttribute`, et la règle « tout éteindre, puis rallumer un seul ».
+- La **délégation** : un seul écouteur sur le parent sert tous ses enfants, même ajoutés plus tard, parce que le clic **remonte** ; `evenement.target` dit où il est parti, `closest` retrouve l'élément qui le contient.
 - **`value`** lit un champ, toujours du texte ; **`trim()`** retire les espaces avant de valider.
 - Un formulaire s'écoute sur **`submit`**, et **`preventDefault()`** l'empêche de recharger la page.
 
