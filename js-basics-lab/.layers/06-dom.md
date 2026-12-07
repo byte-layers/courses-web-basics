@@ -65,6 +65,8 @@ const livres = [
 
 ## 06.3 - Construire la liste à partir des données
 
+<!-- goal: implement -->
+
 À vous : complétez `catalogue.js` pour que la page respecte ces critères.
 
 - La liste `#catalogue` contient **une ligne par livre**, dans l'ordre du tableau, de la forme `Dune (900 pages)`.
@@ -99,6 +101,8 @@ echo "catalogue.js construit la liste à partir des données."
 ```
 
 ````solution
+`catalogue.js` :
+
 ```javascript
 const liste = document.querySelector("#catalogue");
 const compteur = document.querySelector("#compteur");
