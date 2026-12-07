@@ -11,13 +11,13 @@ duration: 20
 requires: "0.9.0"
 ---
 
-La page HTML que vous avez écrite, JavaScript la voit comme un arbre d'objets, le **DOM**, qu'il peut lire et changer. Vous saurez trouver des éléments avec `querySelector` et `querySelectorAll`, changer leur texte avec `textContent` et leurs classes avec `classList`, créer un élément et l'insérer dans la page, et éviter deux pièges : `querySelector` ne rend que le premier élément trouvé, et `querySelectorAll` rend une liste, sur laquelle on ne change rien d'un coup.
+Une page HTML, JavaScript la voit comme un arbre d'objets, le **DOM**, qu'il peut lire et changer. Vous saurez trouver des éléments avec `querySelector` et `querySelectorAll`, changer leur texte avec `textContent` et leurs classes avec `classList`, créer un élément et l'insérer dans la page, et éviter deux pièges : `querySelector` ne rend que le premier élément trouvé, et `querySelectorAll` rend une liste, sur laquelle on ne change rien d'un coup.
 
 **Prérequis** : [Fonctions et objets](https://byte-layers.com/fr/bits/js-functions-objects), pour les objets et la notation à point, et [Où vit le JavaScript dans une page](https://byte-layers.com/fr/bits/js-in-page), pour `defer`.
 
 # Le DOM : la page vue par JavaScript
 
-Jusqu'ici, votre code parle à la console. À partir de maintenant, il parle à la page : il lit ce qu'elle contient, le modifie, ajoute des éléments qui n'existaient pas.
+Un script peut écrire dans la console ; il peut aussi parler à la page : il lit ce qu'elle contient, le modifie, ajoute des éléments qui n'existaient pas.
 
 ## Le DOM : la page sous forme d'objets
 
@@ -34,7 +34,7 @@ Le fichier HTML, lui, ne change jamais. Quand JavaScript ajoute un élément, il
 
 ## Trouver des éléments : `querySelector` et `querySelectorAll`
 
-Pour agir sur un élément, on commence par le trouver, avec un **sélecteur CSS**, exactement ceux de votre feuille de style : `"h1"`, `".projet"`, `"#compteur"`, `"nav a"`.
+Pour agir sur un élément, on commence par le trouver, avec un **sélecteur CSS**, exactement ceux d'une feuille de style : `"h1"`, `".projet"`, `"#compteur"`, `"nav a"`.
 
 ```scene
 lesson: assets/dom.scene.json
