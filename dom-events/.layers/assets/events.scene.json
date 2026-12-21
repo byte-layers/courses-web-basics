@@ -584,6 +584,16 @@
      "tone": "r"
     },
     {
+     "do": "scene",
+     "set": [
+      {
+       "id": "fn",
+       "label": "appelée au clic"
+      }
+     ],
+     "say": "Au clic, et seulement au clic, le navigateur appelle `basculer`."
+    },
+    {
      "do": "send",
      "path": [
       "nav",
@@ -609,7 +619,7 @@
        "tone": "g"
       }
      ],
-     "say": "Au clic, et seulement au clic, le navigateur l'appelle : la lampe s'allume."
+     "say": "La lampe s'allume."
     },
     {
      "do": "wait",
