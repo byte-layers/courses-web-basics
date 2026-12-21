@@ -84,6 +84,8 @@ Vous retrouverez cette formule à l'étape 03, pour tirer le nombre secret du je
 
 ## 01.5 - Créer le dossier du lab et l'ouvrir dans VS Code
 
+<!-- goal: create -->
+
 Ce que vous avez tapé disparaîtra au prochain rechargement. Les étapes suivantes écrivent du code dans des fichiers : ils ont besoin d'un dossier. Dans un terminal (Git Bash sous Windows), créez-le :
 
 ```exec "Créer le dossier du lab"

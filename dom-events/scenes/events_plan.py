@@ -8,6 +8,11 @@ Deux étapes, une idée chacune (events-plan.scene.json) :
   retire, il reste un texte vide, que la validation refuse. Exemple volontairement différent de l'exercice
   (une ville, pas un prénom ; pas de classe d'erreur montrée).
 
+- delegation : une liste de courses ; un écouteur par bouton, posé au chargement, ne sert pas l'article ajouté
+  plus tard ; un seul écouteur sur la liste reçoit les clics de tous ses boutons, parce que le clic remonte de
+  parent en parent ; closest("li") retrouve l'article. Exemple volontairement différent de l'exercice (une liste
+  de courses, pas de tâches).
+
 Kit plan : x vers la droite, y vers le bas, en unités de 28 px ; un enfant (in) est relatif au centre du parent.
 Une règle par sorte : la page affichée est un layer bleu (b) qui porte ses éléments ; une expression qui lit ou
 transforme est un node pervenche (v) ; le champ est un node bleu.
@@ -143,10 +148,62 @@ trim = {
     ],
 }
 
+# ---------- 3. délégation : un écouteur sur la liste
+ITEMS = (("Pain", -4.0), ("Pommes", -1.0), ("Café", 2.0))
+E = [ent("e-ul", "layer", (-6, 0), (20, 15), "b", title="<ul id=\"courses\">", sub="la liste",
+         detail="La liste existe dès le chargement de la page ; ses articles peuvent changer.")]
+for i, (name, y) in enumerate(ITEMS):
+    E.append(ent(f"e-li{i}", "node", (-3, y), (11, 2.4), "b", parent="e-ul", title=name, sub="<li>" if i == 0 else None))
+    E.append(ent(f"e-x{i}", "node", (6, y), (5, 2.0), "b", parent="e-ul", title="✕", sub="<button>" if i == 0 else None))
+E += [
+    ent("e-li3", "node", (-3, 5.0), (11, 2.4), "g", parent="e-ul", title="Lait", sub="ajouté plus tard"),
+    ent("e-x3", "node", (6, 5.0), (5, 2.0), "g", parent="e-ul", title="✕"),
+    ent("e-code", "node", (13, -1), (11.5, 2.8), "v", title="evenement.target.closest(\"li\")",
+        sub="remonte du bouton à son article"),
+]
+LISTEN = {"label": "écoute"}
+delegation = {
+    "id": "delegation", "label": "Un écouteur pour tous", "title": "Le clic remonte jusqu'à la liste",
+    "body": ["Un écouteur posé sur la liste reçoit les clics de tous ses boutons, même ceux ajoutés plus tard."],
+    "hud": [{"label": "écouteurs", "value": 3}, {"label": "evenement.target", "value": "—"}],
+    "labels": "left",
+    "show": ["e-ul"] + [{"id": f"e-li{i}"} for i in range(3)] + [{"id": f"e-x{i}", **LISTEN} for i in range(3)],
+    "links": [],
+    "script": [
+        wait(900),
+        scene(set=[{"id": f"e-x{i}", "tone": "v"} for i in range(3)],
+              say="Première idée : un écouteur **sur chaque bouton**, posé au chargement de la page."),
+        wait(1300),
+        scene(show=["e-li3", "e-x3"], ms=800,
+              say="Un article est ajouté ensuite : son bouton n'existait pas au chargement."),
+        {"do": "pulse", "at": "e-x3"},
+        scene(set=[{"id": "e-x3", "tone": "r", "label": "personne n'écoute"}],
+              say="Un clic sur son ✕ : **rien**. Aucun écouteur n'a été posé sur ce bouton-là."),
+        wait(1700),
+        scene(set=[{"id": f"e-x{i}", "tone": "b", "label": None} for i in range(3)] +
+                  [{"id": "e-x3", "tone": "g", "label": None}, {"id": "e-ul", "tone": "v", "label": "écoute click"}],
+              hud=[hud("écouteurs", 1, "v")], ms=800,
+              say="Autre idée : **un seul écouteur**, sur la liste, qui existe dès le départ."),
+        wait(1300),
+        {"do": "pulse", "at": "e-x3"},
+        send(["e-x3", "e-li3", "e-ul"], tone="v"),
+        scene(hud=[hud("evenement.target", "le ✕ de Lait", "v")],
+              set=[{"id": "e-li3", "label": "le clic passe ici"}],
+              say="Le clic **remonte** de parent en parent : l'article, puis la liste, qui l'écoute. `evenement.target` dit d'où il est parti."),
+        wait(1500),
+        scene(show=["e-code"], link=[L("e-x3", "e-code")],
+              say="`closest(\"li\")` remonte du bouton jusqu'à **son article** : l'écouteur sait quoi retirer."),
+        wait(1300),
+        scene(hide=["e-li3", "e-x3", "e-code"], hud=[hud("evenement.target", "—", None)],
+              say="L'article Lait disparaît. Les trois autres sont servis par **le même écouteur**."),
+        wait(2600),
+    ],
+}
+
 write({
-    "format": "bl-scenes/0.3", "id": "js-dom-events-plan", "title": "Onglets et champs (2D)",
+    "format": "bl-scenes/0.3", "id": "js-dom-events-plan", "title": "Onglets, champs et délégation (2D)",
     "lang": "fr", "kit": "plan",
     "legend": [{"tone": "b", "label": "page affichée"}, {"tone": "v", "label": "JavaScript"},
                {"tone": "g", "label": "allumé, accepté"}, {"tone": "r", "label": "refusé"}],
-    "entities": O + T, "steps": [onglets, trim],
+    "entities": O + T + E, "steps": [onglets, trim, delegation],
 }, *outputs(HERE, "events-plan.scene.json", "js-dom-events-plan"))

@@ -7,6 +7,8 @@ Au bit [Fonctions et objets](https://byte-layers.com/fr/bits/js-functions-object
 
 ## 05.1 - Une fonction qui rend son résultat
 
+<!-- goal: debug, run -->
+
 Créez `formes.js` dans le dossier du lab, et commencez par cette fonction, écrite exprès avec un défaut :
 
 ```javascript
@@ -47,6 +49,8 @@ C'est le piège du bit : la fonction affiche 30, mais ne le rend pas. À vous : 
 Relancez `node formes.js` : la ligne de l'éditeur affiche `Éditeur : undefined`, sans erreur, et le total vaut 2032.
 
 ## 05.3 - Une classe Rectangle
+
+<!-- goal: implement, run -->
 
 Une **classe** est un moule qui fabrique des objets de même forme. `new Rectangle(10, 5)` crée un objet à partir du moule et appelle son `constructor` ; à l'intérieur de la classe, **`this`** désigne l'objet en cours de fabrication ou d'utilisation.
 
@@ -102,6 +106,8 @@ echo "formes.js affiche les huit lignes attendues."
 ```
 
 ````solution
+`formes.js` :
+
 ```javascript
 // 1. Une fonction qui rend son résultat
 function prixTTC(prixHT) {
@@ -161,7 +167,7 @@ console.log("Total des aires :", totalAires);
 
 ## 05.4 - Ce que JSON ne transporte pas
 
-Une dernière ligne, pour faire le lien avec l'étape 08. Ajoutez à la fin de `formes.js` :
+Une dernière ligne, pour faire le lien avec l'étape 09. Ajoutez à la fin de `formes.js` :
 
 ```javascript
 console.log("En JSON :", JSON.stringify(premier));

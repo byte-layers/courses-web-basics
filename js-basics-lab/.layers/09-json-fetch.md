@@ -1,11 +1,15 @@
 ---
-title: "08 - Un tableau rempli depuis un fichier JSON"
+title: "09 - Un tableau rempli depuis un fichier JSON"
 description: "Créer emprunts.json et registre.html, constater que fetch est refusé sur une page en file://, servir le dossier en http avec Live Preview ou python3, puis écrire registre.js : fetch, un statut calculé pour chaque emprunt, un résumé"
 ---
 
 Au bit [Données JSON et fetch](https://byte-layers.com/fr/bits/json-fetch), l'aperçu servait le fichier JSON pour vous. Sur votre machine, une page ouverte par un double-clic ne peut pas faire de `fetch` : il faut un serveur. C'est le dernier piège du cours, et il ne se rencontre que là.
 
-## 08.1 - Créer les données et la page du registre
+À l'étape 08, les panneaux des onglets contenaient un texte écrit à la main dans le HTML. Le plus souvent, ce que montre une page vient de **données** rangées ailleurs, dans un fichier ou sur un serveur : ici, un tableau d'emprunts rempli depuis un fichier JSON.
+
+## 09.1 - Créer les données et la page du registre
+
+<!-- goal: create -->
 
 Cette section est un **support**. Créez `emprunts.json` dans le dossier du lab, avec ce contenu, puis enregistrez. `jours` est le nombre de jours restants avant le retour du livre ; un nombre négatif veut dire que l'emprunt est en retard.
 
@@ -75,7 +79,7 @@ if (!Array.isArray(d) || d.length !== 5) { console.log("emprunts.json doit conte
 echo "Les données, la page et le script sont en place."
 ```
 
-## 08.2 - Ouvrir la page sans serveur : `fetch` refusé
+## 09.2 - Ouvrir la page sans serveur : `fetch` refusé
 
 Ouvrez `registre.html` comme les pages précédentes, par un double-clic ou avec `open` (`xdg-open`, `start`). La barre d'adresse commence par `file://`. Ouvrez la console : elle affiche des erreurs rouges et `Demande envoyée`, mais jamais `Emprunts reçus`. Dans Chrome, les erreurs disent :
 
@@ -88,7 +92,7 @@ Firefox écrit `CORS request not HTTP`. Le navigateur refuse qu'une page ouverte
 
 Notez aussi où se place `Demande envoyée` : **avant** `Failed to fetch`, alors qu'elle est écrite après `fetch` dans le fichier. `fetch` ne bloque pas : la dernière ligne s'exécute pendant que la demande part, et l'échec n'arrive qu'ensuite.
 
-## 08.3 - Servir le dossier en `http://`
+## 09.3 - Servir le dossier en `http://`
 
 Un serveur local, sur votre machine, sert les fichiers du dossier à l'adresse `http://localhost`, ou son équivalent `http://127.0.0.1`. Deux façons, au choix :
 
@@ -107,7 +111,9 @@ python3 -m http.server 8000
 
 Ouvrez la page par le serveur : l'adresse commence par `http://`. La console affiche `Demande envoyée`, puis `Emprunts reçus : 5`, sans erreur rouge. Ce sont les mêmes fichiers ; seule la façon de les servir a changé.
 
-## 08.4 - Remplir le tableau à partir des données
+## 09.4 - Remplir le tableau à partir des données
+
+<!-- goal: implement, observe -->
 
 À vous : complétez `registre.js` pour que la page respecte ces critères. Gardez la page ouverte par le serveur, et rechargez-la après chaque enregistrement.
 
@@ -118,6 +124,13 @@ Ouvrez la page par le serveur : l'adresse commence par `http://`. La console aff
 - Tout ce qui utilise les données est **dans** le `.then` : écrit après, il s'exécuterait avant leur arrivée.
 
 Découpez le travail en deux fonctions : `statut(jours)`, qui rend le texte du statut, et `afficher(emprunts)`, qui construit les lignes et le résumé. Le `.then` n'a plus qu'à appeler `afficher(emprunts)`.
+
+Une fois le script écrit, la page servie en `http://` ressemble à ceci :
+
+```gallery
+- src: assets/09-registre.png
+  caption: "registre.html servi en http : cinq lignes, deux en rouge, et le résumé calculé"
+```
 
 ```hint
 Une ligne de tableau se construit comme un `<li>` : `document.createElement("tr")`, puis, pour chaque valeur, un `document.createElement("td")` rempli avec `textContent` et inséré dans le `tr` avec `append`.
@@ -157,6 +170,8 @@ echo "Le registre se remplit depuis emprunts.json, avec un statut calculé."
 ```
 
 ````solution
+`registre.js` :
+
 ```javascript
 const lignes = document.querySelector("#lignes");
 const resume = document.querySelector("#resume");
@@ -203,43 +218,4 @@ console.log("Demande envoyée");
 
 Pour voir le piège de `fetch` une dernière fois, faites une copie de `registre.js`, puis modifiez-le ainsi : une ligne `let donnees = [];` avant le `fetch`, `donnees = emprunts;` à la place de `afficher(emprunts);` dans le `.then`, et `afficher(donnees);` tout à la fin du fichier. Rechargez : le tableau reste vide et le résumé dit `0 emprunt(s) · 0 en retard`. `afficher` s'est exécutée avant l'arrivée des données, avec le tableau vide. Remettez votre version.
 
-## Récap
-
-- La **console** du navigateur exécute du JavaScript tout de suite ; `alert`, `confirm` et `prompt` parlent au visiteur, et `prompt` rend toujours du texte.
-- Un script se branche avec **`<script src="…" defer>`** : sans `defer` dans le `<head>`, il trouve `null`.
-- Les **conditions** choisissent (`===`, `else if`, `Number.isNaN`), les **boucles** répètent (`while` jusqu'à trouver, `for…of` sur un tableau), et un `while` a toujours une sortie : ici `break` sur Annuler.
-- Une **fonction** rend son résultat avec `return` ; un **objet** décrit, une **classe** fabrique ; Node.js exécute le même JavaScript hors du navigateur.
-- Le **DOM** se lit avec `querySelector`, se construit avec `createElement` et `append`, se colore avec `classList` ; les **événements** déclenchent le code, et `preventDefault` garde un formulaire sur la page.
-- **`fetch`** lit un fichier JSON par un serveur, en `http://`, jamais en `file://`, et ne bloque pas : tout ce qui utilise les données va dans le `.then`.
-
-Vous avez tout ce qu'il faut pour rendre votre portfolio interactif : un formulaire de contact qui valide ses champs, des projets qui se chargent depuis un fichier JSON. C'est le challenge [Portfolio v3 : une page qui réagit](https://byte-layers.com/fr/challenges/portfolio-v3-challenge).
-
-## Questions
-
-```quiz
-title: "Les bases de JavaScript"
-tracksProgress: false
-showNotice: false
-questions:
-  - prompt: "Dans le jeu de devinette, pourquoi tester `saisie === null` avant `Number(saisie)` ?"
-    answers:
-      - "Parce que Number(null) vaut 0 : sans ce test, Annuler serait pris pour la proposition 0, et la boucle redemanderait sans fin"
-      - "Parce que Number(null) lève une erreur"
-      - "Pour que le jeu soit plus rapide"
-    correct: 1
-    explanation: "Number(null) vaut 0, sans erreur. Testé après la conversion, Annuler ressemble à une proposition de zéro, et la boucle continue. Le test doit venir avant."
-  - prompt: "Une page ouverte en `file://` fait `fetch(\"emprunts.json\")`. Que se passe-t-il ?"
-    answers:
-      - "Les données arrivent normalement"
-      - "Le navigateur refuse la demande : il faut servir la page par un serveur, en http://"
-      - "La page se recharge"
-    correct: 2
-    explanation: "Le navigateur interdit à une page ouverte depuis le disque de lire d'autres fichiers avec fetch. Un serveur local, Live Preview ou python3 -m http.server, résout le problème."
-  - prompt: "Pourquoi la vérification de l'étape 05 peut-elle lancer `formes.js` avec Node.js, alors que celle de l'étape 06 ne lance pas `catalogue.js` ?"
-    answers:
-      - "Parce que formes.js est plus court"
-      - "Parce que formes.js ne fait que calculer et afficher, alors que catalogue.js agit sur une page, que Node.js n'a pas"
-      - "Parce que Node.js ne connaît pas les boucles"
-    correct: 2
-    explanation: "Node.js exécute le langage JavaScript, mais sans navigateur il n'y a ni page ni document : document.querySelector n'existe pas. Le code qui touche au DOM se teste dans un navigateur."
-```
+Votre registre se remplit, mais il ne fait rien d'autre : pas d'ajout, pas de recherche, pas de suppression. C'est l'étape suivante.

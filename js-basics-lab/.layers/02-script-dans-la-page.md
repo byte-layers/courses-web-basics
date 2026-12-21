@@ -71,6 +71,8 @@ Uncaught TypeError: Cannot set properties of null (setting 'textContent')
 
 ## 02.3 - Réparer avec `defer`
 
+<!-- goal: debug, observe -->
+
 À vous : réparez la page **sans toucher à `script.js`**, en gardant la balise dans le `<head>`. Le bit vous a donné l'attribut qui fait attendre le script jusqu'à la fin de la lecture de la page. Enregistrez, puis rechargez la page dans le navigateur (F5, ou Cmd+R sous macOS).
 
 La page affiche « 47 emprunts aujourd'hui », et la console n'a plus d'erreur rouge.
@@ -105,6 +107,8 @@ echo "Le script attend la fin de la page : il trouve #compteur."
 
 ## 02.4 - Ajouter une ligne au script
 
+<!-- goal: implement -->
+
 Maintenant que le script trouve les éléments de la page, faites-lui en changer un second : ajoutez à la fin de `script.js` deux lignes qui remplacent le texte du titre `h1` par « Médiathèque des Trois Rivières ». Même schéma que les lignes 2 et 3 : chercher, puis écrire. Enregistrez, rechargez la page : le titre a changé.
 
 ```verify
@@ -121,6 +125,8 @@ echo "Le script change le compteur et le titre."
 ```
 
 ````solution
+`script.js` :
+
 ```javascript
 const titre = document.querySelector("h1");
 titre.textContent = "Médiathèque des Trois Rivières";

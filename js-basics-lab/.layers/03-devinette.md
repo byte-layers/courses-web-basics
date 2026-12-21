@@ -53,6 +53,8 @@ Sans la conversion, la comparaison de la section suivante serait fausse à tous 
 
 ## 03.3 - Répondre avec une chaîne de conditions
 
+<!-- goal: implement, run -->
+
 Sous le commentaire `// 4.`, écrivez une chaîne `if / else if / else` qui affiche, dans une boîte `alert`, **dans cet ordre** :
 
 | Si la proposition… | La boîte affiche |
@@ -113,6 +115,8 @@ EOF
 ```
 
 ````solution
+`devinette.js` :
+
 ```javascript
 // 3. Demander et convertir
 const saisie = prompt("Devinez un nombre entre 1 et 10");
